@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Story</title>
+    <!-- Using Roboto font to match YouTube's modern UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for modern icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --bg-color: #f9f9f9;
+            --sidebar-bg: #ffffff;
+            --card-bg: #ffffff;
+            --header-bg: #ffffff;
+            --text-color: #030303;
+            --sub-text: #606060;
+            --border-color: #e0e0e0;
+            --accent-color: #065fd4; /* YouTube Blue */
+            --accent-color-hover: #0556bf;
+            --btn-text: #ffffff;
+            --red: #cc0000;
+            --green: #00aa00;
+            --shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Base Styles --- */
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden; /* Prevent body scrolling */
+        }
+
+        #app-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* --- Header / Stats Bar --- */
+        #stats-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            height: 60px;
+            background-color: var(--header-bg);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            flex-shrink: 0;
+            z-index: 10;
+        }
+        #stats-header .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+        }
+        #stats-header .logo i {
+            color: var(--red);
+            margin-right: 8px;
+        }
+        #stats-group {
+            display: flex;
+            gap: 20px;
+        }
+        .stat-item {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .stat-item i {
+            margin-right: 8px;
+            color: var(--sub-text);
+            width: 16px;
+            text-align: center;
+        }
+        .stat-item i.fa-calendar-week { color: var(--accent-color); }
+        .stat-item i.fa-users { color: #3ea6ff; }
+        .stat-item i.fa-dollar-sign { color: var(--green); }
+        .stat-item i.fa-star { color: #ffc107; }
+
+        /* --- Main Content Area --- */
+        #content-wrapper {
+            display: flex;
+            flex-grow: 1;
+            height: calc(100vh - 60px); /* Full height minus header */
+            overflow: hidden;
+        }
+
+        /* --- Sidebar --- */
+        #main-menu {
+            width: 240px;
+            background-color: var(--sidebar-bg);
+            padding-top: 12px;
+            border-right: 1px solid var(--border-color);
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        #main-menu .btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 24px;
+            background-color: transparent;
+            border: none;
+            border-left: 4px solid transparent;
+            border-radius: 0;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        #main-menu .btn i {
+            width: 20px;
+            color: var(--sub-text);
+            font-size: 18px;
+        }
+        #main-menu .btn:hover {
+            background-color: #f2f2f2;
+        }
+        #main-menu .btn.active {
+            background-color: #e5e5e5;
+            border-left-color: var(--red);
+            font-weight: 700;
+        }
+        #main-menu .btn.primary {
+            background-color: var(--accent-color);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 20px;
+            justify-content: center;
+            margin: 20px 24px;
+            padding: 10px;
+            font-size: 15px;
+            transition: background-color 0.2s;
+        }
+        #main-menu .btn.primary:hover {
+            background-color: var(--accent-color-hover);
+        }
+        #main-menu .btn.primary i {
+            color: var(--btn-text);
+            margin-right: 8px;
+        }
+
+        /* --- Main View Panel --- */
+        .main-view-panel {
+            flex-grow: 1;
+            padding: 24px;
+            overflow-y: auto; /* Allow content to scroll */
+            background-color: var(--bg-color);
+            display: none;
+        }
+        .main-view-panel.active {
+            display: block;
+        }
+
+        .content-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+        .content-card h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        /* --- Profile Screen Styles --- */
+        #profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 24px;
+        }
+        #profile-picture-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        #profile-placeholder {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: var(--sub-text);
+            margin-bottom: 16px;
+        }
+        #profile-details-card .form-group {
+            margin-bottom: 16px;
+        }
+        #profile-details-card label {
+            display: block;
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: var(--sub-text);
+        }
+        #profile-details-card input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 15px;
+            box-sizing: border-box; /* Important for 100% width */
+        }
+        
+        /* --- Studio/Upgrade Screen Styles --- */
+        #studio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .stat-card {
+            background-color: #fcfcfc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+        .stat-card h4 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: var(--text-color);
+        }
+        .stat-card .level {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+        .stat-card .cost {
+            font-size: 13px;
+            color: var(--sub-text);
+            margin-bottom: 15px;
+        }
+        .upgrade-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .upgrade-btn:hover {
+            background-color: var(--accent-color-hover);
+        }
+        .upgrade-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* --- Progress Bar --- */
+        #progress-container {
+            margin-top: 20px;
+        }
+        #progress-bar-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        #progress-bar {
+            width: 0%;
+            height: 20px;
+            background-color: var(--accent-color);
+            border-radius: 4px;
+            transition: width 0.5s ease-in-out;
+            text-align: center;
+            color: white;
+            font-size: 12px;
+            line-height: 20px;
+        }
+
+        /* --- Log Bar --- */
+        #log-bar {
+            background-color: #222;
+            color: #eee;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-family: monospace;
+            height: 20px; /* Fixed height */
+            flex-shrink: 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        /* --- Modals --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            width: 90%;
+            max-width: 800px; /* Default max-width */
+            animation: fadeIn 0.3s;
+        }
+        
+        /* Specific Modal Sizes */
+        #analytics-modal .modal-content,
+        #awards-modal .modal-content {
+            max-width: 1000px;
+        }
+        #video-planner-modal .modal-content {
+            max-width: 700px;
+        }
+        #video-results-modal .modal-content {
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--sub-text);
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+        .close-btn:hover {
+            color: var(--text-color);
+        }
+
+        .modal-body {
+            padding: 24px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        /* --- Video Planner Form (Creator Studio style) --- */
+        #video-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--sub-text);
+            margin-bottom: 8px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            font-family: 'Roboto', sans-serif;
+            font-size: 15px;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #fff;
+        }
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 1px var(--accent-color);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+        #create-video-submit {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+        #create-video-submit:hover {
+            background-color: var(--accent-color-hover);
+        }
+
+        /* --- Video Results --- */
+        #video-results-modal h3 {
+            font-size: 24px;
+            margin-top: 0;
+        }
+        #results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .result-item {
+            background-color: var(--bg-color);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .result-item h4 {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            color: var(--sub-text);
+            font-weight: 500;
+        }
+        .result-item p {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        #results-feedback {
+            font-style: italic;
+            color: var(--sub-text);
+            margin-top: 20px;
+        }
+        .modal-body .btn.primary {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        /* --- Analytics / My Videos --- */
+        #video-history-grid {
+            display: grid;
+            /* Fixed: Make this rule more specific to override defaults */
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+            gap: 20px;
+        }
+        .video-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.2s;
+        }
+        .video-card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .video-thumbnail {
+            height: 150px;
+            background-color: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            font-weight: 700;
+            color: white;
+            font-size: 16px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+            overflow: hidden;
+            position: relative; /* For timestamp */
+        }
+        .video-timestamp {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background-color: rgba(0,0,0,0.75);
+            color: white;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .video-card-content {
+            padding: 12px 16px;
+        }
+        .video-card-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            color: var(--text-color);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .video-card-stats {
+            font-size: 13px;
+            color: var(--sub-text);
+        }
+        .video-card-stats p {
+            margin: 4px 0 0 0;
+        }
+        .video-card-desc {
+            font-size: 13px;
+            color: var(--sub-text);
+            margin: 8px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .video-card-meta {
+            font-size: 12px;
+            color: #999;
+            font-weight: 500;
+            text-transform: uppercase;
+            margin: 10px 0 0 0;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* --- Home Feed Grid --- */
+        #home-feed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); /* Smaller cards */
+            gap: 20px;
+        }
+        /* Make home feed thumbnails shorter */
+        #home-feed-grid .video-thumbnail {
+            height: 120px;
+            font-size: 14px;
+        }
+        #home-feed-grid .video-card-title {
+            font-size: 14px;
+        }
+        #home-feed-grid .video-card-desc {
+            font-size: 12px;
+            margin: 6px 0;
+        }
+        #home-feed-grid .video-card-stats {
+            font-size: 12px;
+        }
+        #home-feed-grid .video-card-meta {
+            font-size: 11px;
+            margin-top: 8px;
+            padding-top: 6px;
+        }
+
+        /* --- Trends & Awards --- */
+        #current-trend {
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+        #trophy-room h4 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+        #trophy-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        #trophy-list li {
+            background-color: var(--bg-color);
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        #trophy-list li .fa-trophy {
+            color: #ffc107;
+            margin-right: 8px;
+        }
+        #awards-modal .modal-body {
+            text-align: center;
+        }
+        #awards-modal h3 {
+            font-size: 28px;
+            color: var(--accent-color);
+        }
+        #awards-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 20px 0;
+            text-align: left;
+        }
+        #awards-list li {
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: var(--bg-color);
+            border-radius: 4px;
+        }
+        #awards-list li .fa-trophy {
+            color: #ffc107;
+            margin-right: 10px;
+        }
+        #awards-list li strong {
+            font-weight: 700;
+            color: var(--text-color);
+        }
+        #awards-list li span {
+            color: var(--sub-text);
+            font-style: italic;
+        }
+
+        /* --- Animation --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-wrapper">
+        <!-- Stats Header -->
+        <div id="stats-header">
+            <div class="logo">
+                <i class="fa-brands fa-youtube"></i>
+                <span>Creator Story</span>
+            </div>
+            <div id="stats-group">
+                <div class="stat-item">
+                    <i class="fa-solid fa-calendar-week"></i>
+                    <span id="stat-time">Y1, M1, W1</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fa-solid fa-users"></i>
+                    <span id="stat-subs">0</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fa-solid fa-dollar-sign"></i>
+                    <span id="stat-money">50</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fa-solid fa-star"></i>
+                    <span id="stat-hype">0</span>
+                </div>
+            </div>
+            <button id="next-week-btn" class="btn primary" style="margin: 0; padding: 8px 16px; border-radius: 4px; font-size: 14px;">Next Week <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <div id="content-wrapper">
+            <!-- New Sidebar Menu -->
+            <div id="main-menu">
+                <button id="home-btn" class="btn active"><i class="fa-solid fa-house"></i> Home</button>
+                <button id="profile-btn" class="btn"><i class="fa-solid fa-user"></i> Profile</button>
+                <button id="my-videos-btn" class="btn"><i class="fa-solid fa-play-circle"></i> My Videos</button>
+                <button id="upgrades-btn" class="btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Upgrades</button>
+                <button id="create-video-btn" class="btn primary" style="margin: 20px 24px; border-radius: 20px; justify-content: center; padding: 10px;"><i class="fa-solid fa-upload"></i> Create Video</button>
+            </div>
+
+            <!-- Main Content -->
+            <div id="home-view" class="main-view-panel active">
+                <!-- Content will be generated by JS -->
+            </div>
+
+            <div id="studio-view" class="main-view-panel">
+                <div class="content-card" id="profile-card">
+                    <h2>My Profile</h2>
+                    <div id="profile-grid">
+                        <div id="profile-picture-card">
+                            <div id="profile-placeholder"><i class="fa-solid fa-user"></i></div>
+                            <h3 id="profile-channel-name-display">Channel Name</h3>
+                        </div>
+                        <div id="profile-details-card">
+                            <div class="form-group">
+                                <label for="channel-name">Channel Name</label>
+                                <input type="text" id="channel-name" placeholder="Your Channel Name">
+                            </div>
+                            <div class="form-group">
+                                <label for="channel-location">Location</label>
+                                <input type="text" id="channel-location" placeholder="e.g., Los Angeles, CA">
+                            </div>
+                            <div class="form-group">
+                                <label for="channel-birthday">Birthday</label>
+                                <input type="text" id="channel-birthday" placeholder="e.g., January 1st">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card" id="studio-card">
+                    <h2>My Studio</h2>
+                    <p style="color: var(--sub-text); margin-top: -15px;">Current Trend: <strong id="current-trend">N/A</strong></p>
+                    
+                    <div id="progress-container" style="display: none;">
+                        <h4 id="progress-title"></h4>
+                        <div id="progress-bar-container">
+                            <div id="progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Log Bar -->
+        <div id="log-bar">Welcome to Creator Story!</div>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Video Planner Modal -->
+    <div id="video-planner-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Video Details</h2>
+                <button class="close-btn" data-modal-id="video-planner-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="video-form">
+                    <div class="form-group">
+                        <label for="video-title">Title</label>
+                        <input type="text" id="video-title" required placeholder="e.g., My First Vlog!">
+                    </div>
+                    <div class="form-group">
+                        <label for="video-desc">Description</label>
+                        <textarea id="video-desc" placeholder="Tell viewers about your video (cosmetic)"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="video-type">Type</label>
+                            <select id="video-type" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="video-genre">Genre / Vibe</label>
+                            <select id="video-genre" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="video-length">Length / Scope</label>
+                            <select id="video-length" required></select>
+                        </div>
+                    </div>
+                     <div class="form-group">
+                        <label for="video-tags">Tags</label>
+                        <input type="text" id="video-tags" placeholder="Add tags to help viewers find your video (cosmetic)">
+                    </div>
+                    <button type="submit" id="create-video-submit" class="btn primary">Start Production</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upgrades Modal -->
+    <div id="upgrades-modal" class="modal">
+        <div class="modal-content">
+             <div class="modal-header">
+                <h2>Upgrades</h2>
+                <button class="close-btn" data-modal-id="upgrades-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>Creator Skills</h3>
+                <div id="studio-grid" style="margin-bottom: 20px;">
+                    <div class="stat-card">
+                        <h4>Creativity</h4>
+                        <div class="level" id="skill-creativity">1</div>
+                        <p class="cost">Cost: $<span id="cost-creativity">10</span></p>
+                        <button class="upgrade-btn" data-skill="creativity">Train</button>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Editing Skill</h4>
+                        <div class="level" id="skill-editing">1</div>
+                        <p class="cost">Cost: $<span id="cost-editing">10</span></p>
+                        <button class="upgrade-btn" data-skill="editing">Train</button>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Charisma</h4>
+                        <div class="level" id="skill-charisma">1</div>
+                        <p class="cost">Cost: $<span id="cost-charisma">10</span></p>
+                        <button class="upgrade-btn" data-skill="charisma">Train</button>
+                    </div>
+                </div>
+                <h3>Gear & Studio</h3>
+                <div id="studio-grid">
+                     <div class="stat-card">
+                        <h4>Camera</h4>
+                        <div class="level" id="gear-camera">1</div>
+                        <p class="cost">Cost: $<span id="cost-camera">50</span></p>
+                        <button class="upgrade-btn" data-skill="camera">Upgrade</button>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Microphone</h4>
+                        <div class="level" id="gear-mic">1</div>
+                        <p class="cost">Cost: $<span id="cost-mic">50</span></p>
+                        <button class="upgrade-btn" data-skill="mic">Upgrade</button>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Software</h4>
+                        <div class="level" id="gear-software">1</div>
+                        <p class="cost">Cost: $<span id="cost-software">50</span></p>
+                        <button class="upgrade-btn" data-skill="software">Upgrade</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Results Modal -->
+    <div id="video-results-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Video Published!</h2>
+                <button class="close-btn" data-modal-id="video-results-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3 id="results-title">Video Title</h3>
+                <div id="results-grid">
+                    <div class="result-item">
+                        <h4>Views (First Week)</h4>
+                        <p id="results-views">0</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Subscribers</h4>
+                        <p id="results-subs">+0</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Revenue</h4>
+                        <p id="results-revenue">$0.00</p>
+                    </div>
+                    <div class="result-item">
+                        <h4>Hype</h4>
+                        <p id="results-hype">+0</p>
+                    </div>
+                </div>
+                <p id="results-feedback">It's a video.</p>
+                <button class="btn primary close-btn" data-modal-id="video-results-modal">Awesome!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Videos / Analytics Modal -->
+    <div id="analytics-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>My Videos</h2>
+                <button class="close-btn" data-modal-id="analytics-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Video Grid -->
+                <div id="video-history-grid">
+                    <p>No videos published yet.</p>
+                </div>
+                
+                <!-- Trophy Room -->
+                <div id="trophy-room" style="margin-top: 24px; border-top: 1px solid var(--border-color); padding-top: 24px;">
+                    <h3>Trophy Room</h3>
+                    <ul id="trophy-list">
+                        <li>No awards... yet!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Annual Awards Modal -->
+    <div id="awards-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>The Annual Creator Awards!</h2>
+                <button class="close-btn" data-modal-id="awards-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>Congratulations to this year's winners!</h3>
+                <ul id="awards-list">
+                    <!-- JS will populate this -->
+                </ul>
+                <button class="btn primary close-btn" data-modal-id="awards-modal">Back to Creating!</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- GAME STATE ---
+            let gameState = {
+                year: 1,
+                month: 1,
+                week: 1,
+                money: 50,
+                subs: 0,
+                hype: 0,
+                skills: {
+                    creativity: 1,
+                    editing: 1,
+                    charisma: 1,
+                },
+                gear: {
+                    camera: 1,
+                    mic: 1,
+                    software: 1,
+                },
+                costs: {
+                    creativity: 10,
+                    editing: 10,
+                    charisma: 10,
+                    camera: 50,
+                    mic: 50,
+                    software: 50,
+                },
+                videos: [],
+                awards: [],
+                currentTrend: "Funny",
+                isProducing: false,
+                production: {
+                    title: "",
+                    weeksLeft: 0,
+                    weeksTotal: 0,
+                    type: "",
+                    genre: "",
+                    length: null,
+                    lengthKey: "" // Store the key for timestamp generation
+                },
+                playerInfo: {
+                    name: "My Channel",
+                    location: "The Internet",
+                    birthday: "Jan 1st"
+                }
+            };
+
+            // --- CONSTANTS ---
+            const VIDEO_TYPES = ["Let's Play", "Commentary", "Vlog", "Review", "Skit", "Challenge", "Documentary"];
+            const GENRES = ["Funny", "Educational", "Spooky", "Emotional", "Chill", "Challenge", "Music", "Tech"];
+            const RANDOM_TITLE_PARTS = ["My Thoughts On", "Reacting To", "The TRUTH About", "Why I Left", "Top 10", "A Day In The Life", "Unboxing", "I Tried", "The Perfect", "DESTROYING"];
+            const RANDOM_NOUNS = ["Crypto", "The New Update", "That Viral Trend", "My Ex", "Sponsorships", "My New Car", "AI", "the Haters", "This Game", "My Competition"];
+            const RANDOM_CHANNELS = ["Logan Paulson", "TechTomorrow", "GamerDude100", "VogueVlogs", "MrBeastie", "PixelPioneer", "EmmaHere", "TheCommentCrew", "StudioC-Minus"];
+
+            const LENGTHS = {
+                "Short (1 Week)": { weeks: 1, modifier: 0.8 },
+                "Standard (2 Weeks)": { weeks: 2, modifier: 1.0 },
+                "Long (3 Weeks)": { weeks: 3, modifier: 1.5 },
+                "Feature (4 Weeks)": { weeks: 4, modifier: 2.0 }
+            };
+
+            // --- UI ELEMENTS CACHE ---
+            const ui = {
+                statTime: document.getElementById('stat-time'),
+                statSubs: document.getElementById('stat-subs'),
+                statMoney: document.getElementById('stat-money'),
+                statHype: document.getElementById('stat-hype'),
+                
+                skillCreativity: document.getElementById('skill-creativity'),
+                skillEditing: document.getElementById('skill-editing'),
+                skillCharisma: document.getElementById('skill-charisma'),
+                costCreativity: document.getElementById('cost-creativity'),
+                costEditing: document.getElementById('cost-editing'),
+                costCharisma: document.getElementById('cost-charisma'),
+                
+                gearCamera: document.getElementById('gear-camera'),
+                gearMic: document.getElementById('gear-mic'),
+                gearSoftware: document.getElementById('gear-software'),
+                costCamera: document.getElementById('cost-camera'),
+                costMic: document.getElementById('cost-mic'),
+                costSoftware: document.getElementById('cost-software'),
+                
+                // Profile Inputs
+                profileCard: document.getElementById('profile-card'),
+                channelNameInput: document.getElementById('channel-name'),
+                channelNameDisplay: document.getElementById('profile-channel-name-display'),
+                channelLocation: document.getElementById('channel-location'),
+                channelBirthday: document.getElementById('channel-birthday'),
+                
+                // View Toggling
+                homeBtn: document.getElementById('home-btn'),
+                profileBtn: document.getElementById('profile-btn'),
+                myVideosBtn: document.getElementById('my-videos-btn'),
+                upgradesBtn: document.getElementById('upgrades-btn'),
+                createVideoBtn: document.getElementById('create-video-btn'),
+
+                homeView: document.getElementById('home-view'),
+                studioView: document.getElementById('studio-view'),
+
+                nextWeekBtn: document.getElementById('next-week-btn'),
+                logBar: document.getElementById('log-bar'),
+                currentTrend: document.getElementById('current-trend'),
+
+                // Modals
+                videoPlannerModal: document.getElementById('video-planner-modal'),
+                upgradesModal: document.getElementById('upgrades-modal'),
+                analyticsModal: document.getElementById('analytics-modal'),
+                videoResultsModal: document.getElementById('video-results-modal'),
+                awardsModal: document.getElementById('awards-modal'),
+                
+                // Video Planner Form
+                videoForm: document.getElementById('video-form'),
+                videoTitle: document.getElementById('video-title'),
+                videoDesc: document.getElementById('video-desc'),
+                videoTags: document.getElementById('video-tags'),
+                videoType: document.getElementById('video-type'),
+                videoGenre: document.getElementById('video-genre'),
+                videoLength: document.getElementById('video-length'),
+                
+                // Production Progress
+                progressContainer: document.getElementById('progress-container'),
+                progressTitle: document.getElementById('progress-title'),
+                progressBar: document.getElementById('progress-bar'),
+                
+                // Video Results
+                resultsTitle: document.getElementById('results-title'),
+                resultsViews: document.getElementById('results-views'),
+                resultsSubs: document.getElementById('results-subs'),
+                resultsRevenue: document.getElementById('results-revenue'),
+                resultsHype: document.getElementById('results-hype'),
+                resultsFeedback: document.getElementById('results-feedback'),
+                
+                // My Videos / Analytics
+                videoHistory: document.getElementById('video-history-grid'),
+                trophyList: document.getElementById('trophy-list'),
+                
+                // Awards
+                awardsList: document.getElementById('awards-list')
+            };
+
+            // --- MODAL & VIEW HANDLING ---
+            function openModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.style.display = 'flex';
+                }
+            }
+            function closeModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.style.display = 'none';
+                }
+            }
+            // Close modal listeners
+            document.querySelectorAll('.close-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const modalId = btn.getAttribute('data-modal-id');
+                    closeModal(modalId);
+                });
+            });
+            window.addEventListener('click', (event) => {
+                if (event.target.classList.contains('modal')) {
+                    closeModal(event.target.id);
+                }
+            });
+
+            // Main view toggling
+            function setActiveView(view) {
+                // Toggle buttons
+                ui.homeBtn.classList.toggle('active', view === 'home');
+                ui.profileBtn.classList.toggle('active', view === 'profile');
+                
+                // Toggle panels
+                ui.homeView.classList.toggle('active', view === 'home');
+                ui.studioView.classList.toggle('active', view === 'profile');
+            }
+            
+
+            // --- GAME LOOP ---
+            function advanceTime() {
+                if (gameState.isProducing) {
+                    gameState.production.weeksLeft--;
+                    updateProductionProgress();
+
+                    if (gameState.production.weeksLeft <= 0) {
+                        finishVideoProduction();
+                        gameState.isProducing = false;
+                        ui.progressContainer.style.display = 'none';
+                    } else {
+                        logMessage(`Producing "${gameState.production.title}"... ${gameState.production.weeksLeft} week(s) left.`);
+                    }
+                }
+
+                // Passive view/revenue gain
+                gameState.videos.forEach(video => {
+                    if (video.isActive && video.weeksOld < 4) {
+                        video.weeksOld++;
+                        // Simple decay: 20%, 10%, 5%, 2% of original views
+                        const decayRates = [0.2, 0.1, 0.05, 0.02];
+                        const passiveViews = Math.floor(video.baseViews * (decayRates[video.weeksOld - 1] || 0));
+                        const passiveRevenue = (passiveViews / 1000) * 2; // Simpler CPM
+                        
+                        video.views += passiveViews;
+                        video.revenue += passiveRevenue;
+                        gameState.money += passiveRevenue;
+                        
+                        if (video.weeksOld === 4) {
+                            video.isActive = false;
+                        }
+                    }
+                });
+
+
+                gameState.week++;
+                if (gameState.week > 4) {
+                    gameState.week = 1;
+                    gameState.month++;
+                    
+                    // Monthly Trend Update
+                    if (gameState.month % 3 === 1) { // Start of Q1, Q2, Q3, Q4
+                        updateTrends();
+                    }
+                    // Refresh home feed
+                    generateHomeFeed();
+                    
+                    // Monthly Hype Decay
+                    if (gameState.hype > 0) {
+                        gameState.hype = Math.max(0, gameState.hype - 1);
+                    }
+                    // Monthly Sub Decay (if no uploads)
+                    if (!gameState.isProducing && gameState.videos.length > 0) {
+                         const lastVideo = gameState.videos[gameState.videos.length -1];
+                         const timeSince = (gameState.year - lastVideo.yearPublished) * 52 + (gameState.month - (lastVideo.datePublished.split(', ')[1].replace('M', ''))) * 4 + (gameState.week - (lastVideo.datePublished.split(', ')[2].replace('W', '')));
+                         if (timeSince > 4) {
+                             let subLoss = Math.floor(gameState.subs * 0.01);
+                             gameState.subs = Math.max(0, gameState.subs - subLoss);
+                             logMessage(`Lost ${subLoss} subs due to inactivity!`);
+                         }
+                    }
+                }
+
+                if (gameState.month > 12) {
+                    gameState.month = 1;
+                    gameState.year++;
+                    runAnnualAwards(); // Run awards at the end of the year
+                }
+
+                updateUI();
+            }
+
+            function runAnnualAwards() {
+                logMessage("It's time for the Annual Creator Awards!");
+                let awardsWon = [];
+                const yearVideos = gameState.videos.filter(v => v.yearPublished === (gameState.year - 1));
+
+                if (yearVideos.length > 0) {
+                    // Video of the Year (Best Performance)
+                    const voty = [...yearVideos].sort((a, b) => b.performance - a.performance)[0];
+                    if (voty.performance > 70) {
+                        const award = { name: "Video of the Year", video: voty.title, year: gameState.year - 1 };
+                        awardsWon.push(award);
+                        gameState.awards.push(award);
+                        gameState.hype += 25;
+                    }
+
+                    // Funniest Video
+                    const funnyVideos = yearVideos.filter(v => v.genre === "Funny").sort((a, b) => b.performance - a.performance);
+                    if (funnyVideos.length > 0 && funnyVideos[0].performance > 60) {
+                        const award = { name: "Funniest Video", video: funnyVideos[0].title, year: gameState.year - 1 };
+                        awardsWon.push(award);
+                        gameState.awards.push(award);
+                        gameState.hype += 10;
+                    }
+
+                    // Best Editing
+                    const bestEditing = [...yearVideos].sort((a, b) => b.editingScore - a.editingScore)[0];
+                    if (bestEditing.editingScore > (gameState.skills.editing * 0.8)) { // Requires high score relative to skill
+                         const award = { name: "Best Editing", video: bestEditing.title, year: gameState.year - 1 };
+                        awardsWon.push(award);
+                        gameState.awards.push(award);
+                        gameState.hype += 10;
+                    }
+                    
+                    // Sleeper Hit (Good views/subs from low initial performance)
+                    const sleeper = yearVideos.find(v => v.performance < 50 && (v.views > 50000 || v.newSubs > 1000));
+                    if(sleeper) {
+                        const award = { name: "Sleeper Hit", video: sleeper.title, year: gameState.year - 1 };
+                        awardsWon.push(award);
+                        gameState.awards.push(award);
+                        gameState.hype += 15;
+                    }
+                }
+
+                // Populate and show awards modal
+                if (awardsWon.length > 0) {
+                    ui.awardsList.innerHTML = awardsWon.map(a => `<li><i class="fa-solid fa-trophy"></i><strong>${a.name}:</strong> <span>${a.video}</span></li>`).join('');
+                } else {
+                    ui.awardsList.innerHTML = "<li>Better luck next year!</li>";
+                }
+                openModal('awards-modal');
+                updateTrophyRoom();
+            }
+
+
+            // --- UI UPDATES ---
+            function updateUI() {
+                // Header Stats
+                ui.statTime.textContent = `Y${gameState.year}, M${gameState.month}, W${gameState.week}`;
+                ui.statSubs.textContent = gameState.subs.toLocaleString();
+                ui.statMoney.textContent = gameState.money.toFixed(2);
+                ui.statHype.textContent = gameState.hype;
+
+                // Profile Screen
+                ui.channelNameInput.value = gameState.playerInfo.name;
+                ui.channelNameDisplay.textContent = gameState.playerInfo.name;
+                ui.channelLocation.value = gameState.playerInfo.location;
+                ui.channelBirthday.value = gameState.playerInfo.birthday;
+
+                // Studio Screen
+                ui.currentTrend.textContent = gameState.currentTrend;
+                // **FIXED:** Removed the line that disabled the next week button.
+                // ui.nextWeekBtn.disabled = gameState.isProducing; 
+
+                // Upgrade Costs & Levels
+                for (const skill of Object.keys(gameState.skills)) {
+                    document.getElementById(`skill-${skill}`).textContent = gameState.skills[skill];
+                    document.getElementById(`cost-${skill}`).textContent = gameState.costs[skill];
+                    document.querySelector(`button[data-skill="${skill}"]`).disabled = gameState.money < gameState.costs[skill];
+                }
+                for (const gear of Object.keys(gameState.gear)) {
+                    document.getElementById(`gear-${gear}`).textContent = gameState.gear[gear];
+                    document.getElementById(`cost-${gear}`).textContent = gameState.costs[gear];
+                    document.querySelector(`button[data-skill="${gear}"]`).disabled = gameState.money < gameState.costs[gear];
+                }
+                
+                // Disable create video button if busy
+                ui.createVideoBtn.disabled = gameState.isProducing;
+                ui.createVideoBtn.style.opacity = gameState.isProducing ? 0.5 : 1;
+                ui.createVideoBtn.style.cursor = gameState.isProducing ? 'not-allowed' : 'pointer';
+            }
+
+            function logMessage(msg) {
+                ui.logBar.textContent = msg;
+                console.log(msg); // Also log to console for debugging
+            }
+
+            // --- VIDEO PRODUCTION ---
+            function populateSelects() {
+                VIDEO_TYPES.forEach(t => ui.videoType.innerHTML += `<option value="${t}">${t}</option>`);
+                GENRES.forEach(g => ui.videoGenre.innerHTML += `<option value="${g}">${g}</option>`);
+                Object.keys(LENGTHS).forEach(l => ui.videoLength.innerHTML += `<option value="${l}">${l}</option>`);
+            }
+
+            function showVideoPlanner() {
+                if (gameState.isProducing) return;
+                ui.videoForm.reset();
+                openModal('video-planner-modal');
+            }
+
+            function startVideoProduction(e) {
+                e.preventDefault();
+                if (gameState.isProducing) return;
+
+                const title = ui.videoTitle.value;
+                const type = ui.videoType.value;
+                const genre = ui.videoGenre.value;
+                const lengthKey = ui.videoLength.value;
+                const length = LENGTHS[lengthKey];
+
+                gameState.isProducing = true;
+                gameState.production = {
+                    title: title,
+                    weeksLeft: length.weeks,
+                    weeksTotal: length.weeks,
+                    type: type,
+                    genre: genre,
+                    length: length,
+                    lengthKey: lengthKey, // Store the key
+                    description: ui.videoDesc.value || "No description provided.",
+                    tags: ui.videoTags.value || ""
+                };
+
+                closeModal('video-planner-modal');
+                logMessage(`Started production on "${title}"!`);
+                updateProductionProgress();
+                ui.progressContainer.style.display = 'block';
+                // ui.nextWeekBtn.disabled = false; // This was already fixed by removing the faulty line in updateUI
+                updateUI();
+            }
+            
+            function updateProductionProgress() {
+                const p = gameState.production;
+                const percent = ((p.weeksTotal - p.weeksLeft) / p.weeksTotal) * 100;
+                ui.progressTitle.textContent = `Producing: ${p.title} (${p.weeksLeft} week(s) left)`;
+                ui.progressBar.style.width = percent + '%';
+                ui.progressBar.textContent = `${Math.floor(percent)}%`;
+            }
+
+            function finishVideoProduction() {
+                const video = gameState.production;
+                
+                // --- Simulation Formula ---
+                const stats = gameState.skills;
+                const gear = gameState.gear;
+                
+                // 1. Player Stats (Avg skill + avg gear)
+                const skillAvg = (stats.creativity + stats.editing + stats.charisma) / 3;
+                const gearAvg = (gear.camera + gear.mic + gear.software) / 3;
+                const playerFactor = (skillAvg * 0.7) + (gearAvg * 0.3); // Skills matter more
+                
+                // 2. Trend Match
+                const trendMatch = (video.genre === gameState.currentTrend) ? 1.5 : 1.0;
+                
+                // 3. Length Modifier
+                const lengthMod = video.length.modifier;
+
+                // 4. Randomness (40% influence)
+                const randomness = 0.6 + (Math.random() * 0.8); // (0.6 to 1.4)
+                
+                // 5. Hype Factor
+                const hypeFactor = 1 + (gameState.hype / 100);
+
+                // --- Base Performance Score (0-100) ---
+                let performance = (playerFactor * 10) * trendMatch * lengthMod * hypeFactor * randomness;
+                performance = Math.min(100, Math.max(0, performance)); // Clamp 0-100
+
+                // --- Calculate Results ---
+                const baseViews = Math.floor(performance * (10 + (gameState.subs / 10))) + (Math.floor(Math.random() * 1000));
+                let newSubs = 0;
+                let feedback = "";
+                
+                if (performance > 85) {
+                    newSubs = Math.floor(baseViews / (10 + Math.random() * 10)); // 1 sub per 10-20 views (Viral)
+                    feedback = "This is a viral masterpiece! Amazing work!";
+                    gameState.hype += 15;
+                } else if (performance > 65) {
+                    newSubs = Math.floor(baseViews / (50 + Math.random() * 50)); // 1 sub per 50-100 views (Great)
+                    feedback = "A fantastic video! The algorithm loves it.";
+                    gameState.hype += 5;
+                } else if (performance > 40) {
+                    newSubs = Math.floor(baseViews / (200 + Math.random() * 200)); // 1 sub per 200-400 views (Solid)
+                    feedback = "A solid effort. The audience appreciates it.";
+                    gameState.hype += 1;
+                } else {
+                    newSubs = Math.floor(baseViews / (500 + Math.random() * 500)); // 1 sub per 500-1000 views (Meh)
+                    feedback = "It's... content. It exists.";
+                    // 50/50 chance of sub loss on bad video
+                    if (Math.random() < 0.5 && gameState.subs > 10) {
+                        newSubs = -Math.floor(Math.random() * (gameState.subs * 0.01)); // Lose 1%
+                        feedback += " Some subs didn't like it."
+                    }
+                }
+                
+                // Prevent sub loss from going below zero
+                if (gameState.subs + newSubs < 0) {
+                    newSubs = -gameState.subs;
+                }
+                
+                let cpm = (Math.random() * 4) + 1; // $1-5 CPM
+                let revenue = (baseViews / 1000) * cpm;
+
+                // --- UPDATE GAME STATE ---
+                gameState.subs += newSubs;
+                gameState.money += revenue;
+                
+                const videoData = {
+                    title: video.title,
+                    views: baseViews,
+                    baseViews: baseViews, // Store for passive calc
+                    newSubs: newSubs,
+                    revenue: revenue,
+                    performance: Math.floor(performance),
+                    editingScore: Math.floor(stats.editing * (0.8 + Math.random() * 0.4)), // For awards
+                    type: video.type,
+                    genre: video.genre,
+                    lengthKey: video.lengthKey, // Store for timestamp
+                    duration: generateTimestamp(video.lengthKey), // Generate duration string
+                    yearPublished: gameState.year,
+                    datePublished: `Y${gameState.year}, M${gameState.month}, W${gameState.week}`,
+                    weeksOld: 0,
+                    isActive: true,
+                    description: video.description || "No description.",
+                    tags: video.tags || ""
+                };
+                gameState.videos.push(videoData);
+
+                // --- SHOW RESULTS ---
+                ui.resultsTitle.textContent = video.title;
+                ui.resultsViews.textContent = baseViews.toLocaleString();
+                ui.resultsSubs.textContent = `${newSubs > 0 ? '+' : ''}${newSubs.toLocaleString()}`;
+                ui.resultsSubs.style.color = newSubs >= 0 ? 'var(--green)' : 'var(--red)';
+                ui.resultsRevenue.textContent = `$${revenue.toFixed(2)}`;
+                ui.resultsHype.textContent = `+${Math.floor(gameState.hype - (gameState.hype / hypeFactor))}`;
+                ui.resultsFeedback.textContent = feedback;
+                
+                openModal('video-results-modal');
+                logMessage(`Published "${video.title}"! +${newSubs} subs, +$${revenue.toFixed(2)}`);
+                updateMyVideos();
+            }
+            
+            // --- NEW: Timestamp Generation ---
+            function generateTimestamp(lengthKey) {
+                let totalSeconds = 0;
+                switch(lengthKey) {
+                    case "Short (1 Week)": // 00:59 or less
+                        totalSeconds = Math.floor(Math.random() * 59) + 1;
+                        break;
+                    case "Standard (2 Weeks)": // 2:10-15:00
+                        totalSeconds = (2 * 60 + 10) + Math.floor(Math.random() * (15 * 60 - (2 * 60 + 10)));
+                        break;
+                    case "Long (3 Weeks)": // 20:00-41:00
+                        totalSeconds = (20 * 60) + Math.floor(Math.random() * (41 * 60 - 20 * 60));
+                        break;
+                    case "Feature (4 Weeks)": // 56:00-1:49:00
+                        totalSeconds = (56 * 60) + Math.floor(Math.random() * ((109 * 60) - (56 * 60)));
+                        break;
+                    default:
+                        totalSeconds = 300; // 5 min default
+                }
+
+                const hours = Math.floor(totalSeconds / 3600);
+                totalSeconds %= 3600;
+                const minutes = Math.floor(totalSeconds / 60);
+                const seconds = totalSeconds % 60;
+                
+                const pad = (num) => num.toString().padStart(2, '0');
+
+                if (hours > 0) {
+                    return `${hours}:${pad(minutes)}:${pad(seconds)}`;
+                } else {
+                    return `${minutes}:${pad(seconds)}`;
+                }
+            }
+
+            function showUpgrades() {
+                updateUI(); // Ensure costs/levels are fresh
+                openModal('upgrades-modal');
+            }
+
+            function buyUpgrade(e) {
+                const skill = e.target.getAttribute('data-skill');
+                let cost, level, type;
+
+                if (gameState.skills.hasOwnProperty(skill)) {
+                    type = 'skills';
+                } else if (gameState.gear.hasOwnProperty(skill)) {
+                    type = 'gear';
+                } else {
+                    return;
+                }
+
+                cost = gameState.costs[skill];
+                if (gameState.money >= cost) {
+                    gameState.money -= cost;
+                    gameState[type][skill]++;
+                    gameState.costs[skill] = Math.floor(cost * 1.5); // Increase cost
+                    logMessage(`Upgraded ${skill}!`);
+                    updateUI();
+                }
+            }
+            
+            function showMyVideos() {
+                updateMyVideos();
+                openModal('analytics-modal');
+            }
+            
+            function updateMyVideos() {
+                // Video History - NEW CARD LAYOUT
+                if (gameState.videos.length === 0) {
+                    ui.videoHistory.innerHTML = "<p>No videos published yet.</p>";
+                } else {
+                    ui.videoHistory.innerHTML = "";
+                    // Show newest first
+                    [...gameState.videos].reverse().forEach(v => {
+                        const card = document.createElement('div');
+                        card.className = 'video-card';
+                        
+                        const genreColor = getGenreColor(v.genre);
+
+                        card.innerHTML = `
+                            <div class="video-thumbnail" style="background-color: ${genreColor};">
+                                ${v.title}
+                                <span class="video-timestamp">${v.duration}</span>
+                            </div>
+                            <div class="video-card-content">
+                                <h4 class="video-card-title" title="${v.title}">${v.title}</h4>
+                                <p class="video-card-desc" title="${v.description}">${v.description}</p>
+                                <div class="video-card-stats">
+                                    <p>Views: ${v.views.toLocaleString()}</p>
+                                    <p>Revenue: $${v.revenue.toFixed(2)}</p>
+                                    <p style="color: ${v.newSubs >= 0 ? 'var(--green)' : 'var(--red)'};">Subs: ${v.newSubs > 0 ? '+' : ''}${v.newSubs.toLocaleString()}</p>
+                                </div>
+                                <p class="video-card-meta">${v.genre} | ${v.datePublished}</p>
+                            </div>
+                        `;
+                        ui.videoHistory.appendChild(card);
+                    });
+                }
+            }
+
+            function updateTrophyRoom() {
+                if (gameState.awards.length === 0) {
+                    ui.trophyList.innerHTML = "<li>No awards... yet!</li>";
+                } else {
+                    ui.trophyList.innerHTML = [...gameState.awards].reverse().map(a => 
+                        `<li><i class="fa-solid fa-trophy"></i> [Y${a.year}] ${a.name} <span>(${a.video})</span></li>`
+                    ).join('');
+                }
+            }
+            
+            function getGenreColor(genre) {
+                let hash = 0;
+                for (let i = 0; i < genre.length; i++) {
+                    hash = genre.charCodeAt(i) + ((hash << 5) - hash);
+                }
+                let color = '#';
+                for (let i = 0; i < 3; i++) {
+                    let value = (hash >> (i * 8)) & 0xFF;
+                    // Make it darker/more saturated
+                    value = Math.max(50, Math.min(200, value)); 
+                    color += ('00' + value.toString(16)).substr(-2);
+                }
+                return color;
+            }
+
+
+            // --- EVENTS & TRENDS ---
+            function updateTrends() {
+                const oldTrend = gameState.currentTrend;
+                let newTrend = oldTrend;
+                while (newTrend === oldTrend) {
+                    newTrend = GENRES[Math.floor(Math.random() * GENRES.length)];
+                }
+                gameState.currentTrend = newTrend;
+                logMessage(`New Trend Alert! ${newTrend} videos are now popular.`);
+                updateUI();
+            }
+            
+            // Home Feed Generator
+            function generateHomeFeed() {
+                ui.homeView.innerHTML = `
+                    <div class="content-card">
+                        <h2>Home</h2>
+                        <p style="color: var(--sub-text); margin-top: -10px; margin-bottom: 20px;">See what's trending on the platform...</p>
+                        <div id="home-feed-grid"></div>
+                    </div>
+                `;
+                
+                const grid = ui.homeView.querySelector('#home-feed-grid');
+                if (!grid) return;
+
+                for (let i = 0; i < 12; i++) {
+                    const title = `${RANDOM_TITLE_PARTS[Math.floor(Math.random() * RANDOM_TITLE_PARTS.length)]} ${RANDOM_NOUNS[Math.floor(Math.random() * RANDOM_NOUNS.length)]}`;
+                    const channel = RANDOM_CHANNELS[Math.floor(Math.random() * RANDOM_CHANNELS.length)];
+                    const views = Math.floor(Math.random() * 5000000) + 10000;
+                    const genre = GENRES[Math.floor(Math.random() * GENRES.length)];
+                    const color = getGenreColor(genre);
+                    
+                    // Generate a realistic-looking past date
+                    const videoYear = Math.max(1, gameState.year - Math.floor(Math.random() * 2));
+                    let videoMonth = Math.floor(Math.random() * 12) + 1;
+                    if (videoYear === gameState.year) {
+                        videoMonth = Math.max(1, Math.floor(Math.random() * gameState.month));
+                    }
+                    const videoWeek = Math.floor(Math.random() * 4) + 1;
+                    const date = `Y${videoYear}, M${videoMonth}, W${videoWeek}`;
+                    
+                    // Generate a random duration for home feed videos
+                    const duration = generateTimestamp(Object.keys(LENGTHS)[Math.floor(Math.random() * 4)]);
+
+                    const card = document.createElement('div');
+                    card.className = 'video-card';
+                    card.innerHTML = `
+                        <div class="video-thumbnail" style="background-color: ${color};">
+                            ${title}
+                            <span class="video-timestamp">${duration}</span>
+                        </div>
+                        <div class="video-card-content">
+                            <h4 class="video-card-title" title="${title}">${title}</h4>
+                            <p class="video-card-desc" style="white-space: normal; font-weight: 500; color: var(--sub-text);">${channel}</p>
+                            <div class="video-card-stats">
+                                <p style="margin: 0;">${views.toLocaleString()} views</p>
+                            </div>
+                            <p class="video-card-meta">${genre} | ${date}</p>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                }
+            }
+
+            // --- UTILITY ---
+            function logMessage(msg) {
+                ui.logBar.textContent = msg;
+                // Simple animation
+                ui.logBar.style.transition = 'none';
+                ui.logBar.style.opacity = 0;
+                setTimeout(() => {
+                    ui.logBar.style.transition = 'opacity 0.3s';
+                    ui.logBar.style.opacity = 1;
+                }, 10);
+            }
+            
+            // --- INITIALIZE ---
+            function init() {
+                populateSelects();
+                
+                // Main Buttons
+                ui.createVideoBtn.addEventListener('click', showVideoPlanner);
+                ui.upgradesBtn.addEventListener('click', showUpgrades); // **FIXED TYPO**
+                ui.myVideosBtn.addEventListener('click', showMyVideos);
+                ui.nextWeekBtn.addEventListener('click', advanceTime);
+
+                // View Toggling
+                ui.homeBtn.addEventListener('click', () => setActiveView('home'));
+                ui.profileBtn.addEventListener('click', () => setActiveView('profile'));
+                
+                // Form submission
+                ui.videoForm.addEventListener('submit', startVideoProduction);
+                
+                // Upgrade buttons
+                document.querySelectorAll('.upgrade-btn').forEach(btn => {
+                    btn.addEventListener('click', buyUpgrade);
+G                });
+                
+                // Profile Inputs Listeners
+                ui.channelNameInput.addEventListener('change', (e) => {
+                    gameState.playerInfo.name = e.target.value;
+                    ui.channelNameDisplay.textContent = e.target.value;
+                });
+                ui.channelLocation.addEventListener('change', (e) => {
+                    gameState.playerInfo.location = e.target.value; 
+                });
+                ui.channelBirthday.addEventListener('change', (e) => {
+                    gameState.playerInfo.birthday = e.target.value; 
+                });
+
+                updateTrends(); // Set initial trend
+                generateHomeFeed(); // Initial home feed
+                setActiveView('home'); // Start on home
+                updateUI();
+                logMessage("Welcome to Creator Story! Click 'Create Video' to start.");
+            }
+
+            init();
+        });
+    </script>
+</body>
+</html>
+
